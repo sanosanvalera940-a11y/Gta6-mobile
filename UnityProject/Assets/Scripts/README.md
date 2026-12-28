@@ -1,0 +1,1 @@
+Unity prototype entry point: GameBootstrap.cs creates a simple test environment and touch-friendly on-screen controls at runtime. This is a foundation, not a finished open-world game.

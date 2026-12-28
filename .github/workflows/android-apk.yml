@@ -10,8 +10,6 @@ on:
       - '**.godot'
       - 'project.godot'
       - 'export_presets.cfg'
-      - 'rust/**'
-      - 'bin/**.gdextension'
       - 'scripts/**'
       - '.github/workflows/android-apk.yml'
   workflow_dispatch:
@@ -26,8 +24,6 @@ jobs:
     env:
       ANDROID_HOME: /usr/local/lib/android/sdk
       ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
-      ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/27.2.12479018
-      ANDROID_NDK_ROOT: /usr/local/lib/android/sdk/ndk/27.2.12479018
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -46,28 +42,7 @@ jobs:
           fi
           test -x "$SDKMANAGER"
           yes | "$SDKMANAGER" --licenses >/dev/null
-          "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
-
-      - name: Set up Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Install cargo-ndk
-        run: cargo install cargo-ndk --locked
-
-      - name: Build Rust GDExtension for Linux editor validation
-        run: |
-          cargo build --manifest-path rust/Cargo.toml --release
-          mkdir -p bin
-          cp rust/target/release/libgame_core.so bin/libgame_core.linux.template_debug.x86_64.so
-          cp rust/target/release/libgame_core.so bin/libgame_core.linux.template_release.x86_64.so
-
-      - name: Build Rust GDExtension for Android arm64
-        working-directory: rust
-        run: |
-          cargo ndk -t arm64-v8a -o ../bin build --release
-          mkdir -p ../bin
-          cp ../bin/arm64-v8a/libgame_core.so ../bin/libgame_core.android.template_debug.arm64.so
-          cp ../bin/arm64-v8a/libgame_core.so ../bin/libgame_core.android.template_release.arm64.so
+          "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Install Godot 4.4.1 and export templates
         run: |

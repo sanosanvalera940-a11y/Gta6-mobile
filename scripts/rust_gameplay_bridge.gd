@@ -1,27 +1,21 @@
 extends Node
-## Small GDScript adapter for the native Rust gameplay module.
-## Add this node to a gameplay scene after the GDExtension library is built.
-
-var core: RustGameCore
-
-func _ready() -> void:
-    core = RustGameCore.new()
-    add_child(core)
+## Placeholder bridge. The native Rust GDExtension is not included in this build.
+## Kept as a harmless stub so the project can be imported and exported without Rust.
 
 func movement_velocity(input: Vector2, speed: float) -> Vector3:
-    return core.movement_velocity(input, speed)
+	return Vector3(input.x, 0.0, input.y) * speed
 
 func damage_player(amount: float) -> float:
-    return core.apply_damage(amount)
+	return maxf(0.0, 100.0 - amount)
 
 func heal_player(amount: float) -> float:
-    return core.heal(amount)
+	return minf(100.0, 100.0 + amount)
 
 func set_wanted_level(level: int) -> int:
-    return core.set_wanted_level(level)
+	return clampi(level, 0, 5)
 
 func add_wanted_star() -> int:
-    return core.raise_wanted_level()
+	return 1
 
 func clear_wanted_level() -> void:
-    core.clear_wanted_level()
+	pass

@@ -93,19 +93,19 @@ func _end_pointer(id: int) -> void:
 
 func _update_stick(pos: Vector2) -> void:
 	var size := get_viewport_rect().size
-	var radius := min(size.x, size.y) * JOYSTICK_RADIUS
+	var radius: float = minf(size.x, size.y) * JOYSTICK_RADIUS
 	var delta := (pos - _stick_origin).limit_length(radius)
 	_stick_value = delta / radius
 	if _stick_value.length() < DEAD_ZONE:
 		_stick_value = Vector2.ZERO
 	else:
-		var strength := (_stick_value.length() - DEAD_ZONE) / (1.0 - DEAD_ZONE)
+		var strength: float = (_stick_value.length() - DEAD_ZONE) / (1.0 - DEAD_ZONE)
 		_stick_value = _stick_value.normalized() * strength
 	move_vector_changed.emit(_stick_value)
 	queue_redraw()
 
 func _button_at(pos: Vector2, size: Vector2) -> StringName:
-	var radius := min(size.x, size.y) * 0.055
+	var radius: float = minf(size.x, size.y) * 0.055
 	for key in ACTIONS:
 		if pos.distance_to(size * ACTIONS[key]) <= radius * 1.35:
 			return StringName(key)
@@ -115,7 +115,7 @@ func _draw() -> void:
 	var size := get_viewport_rect().size
 	var unit := min(size.x, size.y)
 	var center := size * JOYSTICK_CENTER
-	var radius := unit * JOYSTICK_RADIUS
+	var radius: float = unit * JOYSTICK_RADIUS
 	draw_circle(center, radius, Color(0.08, 0.10, 0.13, 0.34))
 	draw_arc(center, radius, 0.0, TAU, 48, Color(0.85, 0.90, 1.0, 0.58), 2.0)
 	draw_circle(center + _stick_value * radius, unit * 0.043, Color(0.78, 0.86, 1.0, 0.58))

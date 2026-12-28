@@ -113,7 +113,7 @@ func _button_at(pos: Vector2, size: Vector2) -> StringName:
 
 func _draw() -> void:
 	var size := get_viewport_rect().size
-	var unit := min(size.x, size.y)
+	var unit: float = minf(size.x, size.y)
 	var center := size * JOYSTICK_CENTER
 	var radius: float = unit * JOYSTICK_RADIUS
 	draw_circle(center, radius, Color(0.08, 0.10, 0.13, 0.34))

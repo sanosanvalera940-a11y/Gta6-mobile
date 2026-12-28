@@ -1,0 +1,39 @@
+name: Build Unity Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [unity-migration]
+    paths:
+      - 'UnityProject/**'
+      - '.github/workflows/unity-android.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          projectPath: UnityProject
+          unityVersion: 6000.0.35f1
+          targetPlatform: Android
+          buildsPath: build
+          buildName: Gta6-mobile
+          androidAppBundle: false
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Gta6-mobile-Unity-APK
+          path: build/**/*.apk
+          if-no-files-found: error
+          retention-days: 14
